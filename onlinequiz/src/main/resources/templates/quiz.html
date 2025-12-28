@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Online Quiz</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<h1>Online Quiz</h1>
+
+<!-- TIMER -->
+<h2 style="color:red;">
+    Time Left: <span id="time">60</span> seconds
+</h2>
+
+<form action="/submit" method="post">
+
+    <label><b>Name:</b></label>
+    <input type="text" name="username" required>
+    <br><br>
+
+    <!-- QUESTIONS START -->
+    <div th:if="${questions != null and !questions.isEmpty()}">
+
+        <div th:each="q : ${questions}">
+            <p><b th:text="${q.question}"></b></p>
+
+            <input type="radio" th:name="'q'+${q.id}" th:value="${q.optionA}" required>
+            <span th:text="${q.optionA}"></span><br>
+
+            <input type="radio" th:name="'q'+${q.id}" th:value="${q.optionB}">
+            <span th:text="${q.optionB}"></span><br>
+
+            <input type="radio" th:name="'q'+${q.id}" th:value="${q.optionC}">
+            <span th:text="${q.optionC}"></span><br>
+
+            <input type="radio" th:name="'q'+${q.id}" th:value="${q.optionD}">
+            <span th:text="${q.optionD}"></span><br>
+
+            <hr>
+        </div>
+
+    </div>
+
+    <!-- IF NO QUESTIONS -->
+    <div th:if="${questions == null or questions.isEmpty()}">
+        <p style="color:red;">No questions available.</p>
+    </div>
+
+    <button type="submit">Submit Quiz</button>
+
+</form>
+
+<!-- TIMER SCRIPT -->
+<script>
+    let timeLeft = 60;
+
+    const timer = setInterval(() => {
+        document.getElementById("time").innerText = timeLeft;
+        timeLeft--;
+
+        if (timeLeft < 0) {
+            clearInterval(timer);
+            alert("Time is up! Quiz will be submitted automatically.");
+            document.forms[0].submit();
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>
+
